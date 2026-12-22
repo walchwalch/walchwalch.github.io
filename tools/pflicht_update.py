@@ -16,12 +16,14 @@ def store(land):
 def main():
     j = json.load(open(DATEI, encoding='utf-8'))
     if z(j['minVersion']) >= z(ZIEL): print('schon gesetzt:', j); return 'fertig'
+    offen = []
     for l in LAENDER:
         a = store(l)
-        if not a: print(l, 'keine Antwort vom Store – abwarten'); return 'warten'
+        if not a: print(l, 'keine Antwort vom Store'); offen.append(l); continue
         alt = (datetime.now(timezone.utc) - datetime.fromisoformat(a['currentVersionReleaseDate'].replace('Z', '+00:00'))).total_seconds() / 3600
         print(l, a['version'], f'seit {alt:.1f} h')
-        if z(a['version']) < z(ZIEL) or alt < WARTEN_H: print('noch nicht überall da – nichts geändert'); return 'warten'
+        if z(a['version']) < z(ZIEL) or alt < WARTEN_H: offen.append(l)
+    if offen: print('noch nicht überall da (' + ', '.join(offen) + ') – nichts geändert'); return 'warten'
     j['minVersionAndroid'] = j.get('minVersionAndroid', j['minVersion'])  # Android hat eigene Versionen: dort nichts sperren
     j['minVersion'] = j['latest'] = ZIEL
     open(DATEI, 'w', encoding='utf-8').write(json.dumps(j) + '\n'); print('GESETZT', j); return 'gesetzt'

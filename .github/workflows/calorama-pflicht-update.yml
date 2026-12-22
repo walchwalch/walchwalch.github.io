@@ -1,0 +1,39 @@
+# Pflicht-Update für Calorama (Thomas, 22.12.2026): schaut alle 30 Minuten in den App Store und schaltet das Update-Fenster ein,
+# sobald ZIEL in allen geprüften Ländern seit 2 Stunden zu haben ist. Danach schaltet sich dieser Ablauf selbst ab.
+# Nächste Version: ZIEL ändern und den Ablauf unter „Actions“ wieder einschalten. Abbrechen: dort „Disable workflow“.
+name: Calorama Pflicht-Update
+on:
+  schedule: [{ cron: '17,47 * * * *' }]
+  workflow_dispatch:
+env:
+  ZIEL: 1.0.3
+permissions:
+  contents: write
+  pages: write
+  actions: write
+concurrency: calorama-pflicht-update
+jobs:
+  pruefen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: python3 tools/pflicht_update.py "$ZIEL"
+      - name: Speichern
+        if: steps.p.outputs.ergebnis == 'gesetzt'
+        run: |
+          git config user.name Claude; git config user.email noreply@anthropic.com
+          git commit -qm "Calorama: Pflicht-Update auf $ZIEL" calorama/version.json; git pull -q --rebase; git push -q
+      - name: Webseite neu bauen (ein Push aus einem Ablauf löst das nicht von selbst aus)
+        if: steps.p.outputs.ergebnis == 'gesetzt' || github.event_name == 'workflow_dispatch'
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+        env: { GH_TOKEN: '${{ github.token }}' }
+      - name: Prüfen, ob die Webseite die neue Mindestversion zeigt, dann abschalten
+        if: steps.p.outputs.ergebnis == 'gesetzt' || steps.p.outputs.ergebnis == 'fertig'
+        run: |
+          for i in $(seq 1 12); do
+            if curl -fsS "https://walchwalch.github.io/calorama/version.json?t=$RANDOM" | grep -q "\"minVersion\": \"$ZIEL\""; then echo "LIVE $ZIEL"; gh workflow disable calorama-pflicht-update.yml; exit 0; fi; sleep 15
+          done
+          echo "Webseite zeigt noch die alte Version – baue neu und versuche es beim nächsten Lauf wieder"; gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" || true
+        env: { GH_TOKEN: '${{ github.token }}', GH_REPO: '${{ github.repository }}' }

@@ -19,7 +19,7 @@ a{color:var(--blue)}hr{border:0;border-top:1px solid var(--line);margin:28px 0}
 <p>Thomas Walch, Isbarygasse 20/1/6, 1140 Wien, Österreich · <a href="mailto:walchwalch@gmail.com">walchwalch@gmail.com</a></p>
 
 <h2>Kurz gesagt</h2>
-<p>Die App erfasst keine personenbezogenen Daten. Lernen und Nachschlagen funktionieren vollständig offline, ohne Werbung, ohne Analyse-Werkzeuge, ohne Benutzerkonto. Ist Internet da, fragt sie nur nach, ob ein wichtiges Update nötig ist (siehe „Update-Prüfung“), und sie fragt bei Apple nach dem Kauf der Vollversion (siehe „Kauf der Vollversion“).</p>
+<p>Die App erfasst keine personenbezogenen Daten. Lernen und Nachschlagen funktionieren vollständig offline, ohne Werbung, ohne Analyse-Werkzeuge, ohne Benutzerkonto. Ist Internet da, fragt sie nur nach, ob es eine neue Version gibt (siehe „Update-Prüfung“), und sie fragt bei Apple nach dem Kauf der Vollversion (siehe „Kauf der Vollversion“).</p>
 
 <h2>Welche Daten die App auf deinem Gerät speichert</h2>
 <p>Damit du weiterlernen kannst, speichert die App nur auf deinem Gerät:</p>
@@ -30,15 +30,21 @@ a{color:var(--blue)}hr{border:0;border-top:1px solid var(--line);margin:28px 0}
 <li>das Gewässer oder Gebiet, das du zuletzt bei den Schonzeiten gewählt hast,</li>
 <li>dass du den Hinweis beim ersten Start bestätigt hast,</li>
 <li>ob die Vollversion freigeschaltet ist,</li>
+<li>dein Fangbuch, wenn du Fänge einträgst: Datum, Uhrzeit, Gewässer, Bundesland, gewählte Regel, Art, Länge, Gewicht, Verbleib, Notiz, Foto und den Zeitpunkt der letzten Änderung,</li>
+<li>wie viele Fänge du seit der letzten Sicherung eingetragen hast (für die Erinnerung an die Sicherung),</li>
+<li>an welchem Tag dich die App zuletzt auf eine neue Fassung hingewiesen hat,</li>
 <li>das Datum des ersten Starts und der letzten Bewertungsfrage (damit die Bewertungsfrage frühestens nach drei Tagen und höchstens alle 60 Tage erscheint).</li>
 </ul>
-<p>Das Datum, das du bei den Schonzeiten wählst, und dein Suchwort werden nicht gespeichert. „Fortschritt zurücksetzen“ in der App löscht Lernstand und Merkliste. Das gewählte Bundesland, das zuletzt gewählte Gewässer, die Bestätigung des Hinweises, die Freischaltung der Vollversion und die Daten zur Bewertungsfrage verschwinden, wenn du die App löschst.</p>
+<p>Das Datum, das du bei den Schonzeiten wählst, und dein Suchwort werden nicht gespeichert. „Fortschritt zurücksetzen“ in der App löscht Lernstand und Merkliste, aber nicht das Fangbuch. Einzelne Fänge löschst du im Fangbuch, alle zusammen unter „Infos“ mit „Fangbuch löschen“. Das gewählte Bundesland, das zuletzt gewählte Gewässer, die Bestätigung des Hinweises, die Freischaltung der Vollversion und die Daten zur Bewertungsfrage verschwinden, wenn du die App löschst.</p>
+
+<h2>Fangbuch, Kamera und Fotos</h2>
+<p>Auf Kamera oder Fotos greift die App nur zu, wenn du bei einem Fang selbst ein Foto aufnimmst oder auswählst. Gespeichert wird eine verkleinerte Kopie ohne die Ortsdaten der Aufnahme. Deinen Standort fragt die App nicht ab. Das Fangbuch und die Fotos bleiben auf deinem Gerät. Gibst du es als CSV, PDF oder Sicherung aus, öffnet sich das Teilen-Menü von iOS, und du entscheidest, wohin die Datei geht. Die Datei enthält alle eingetragenen Angaben, PDF und Sicherung auch die Fotos.</p>
 
 <h2>Keine Datenübertragung</h2>
 <p>Die App selbst überträgt nichts davon; ich erhalte keine dieser Angaben. (Wenn du Geräte-Backups machst, z. B. ein iCloud-Backup, sind diese Daten wie bei jeder App darin enthalten.) Tippst du in der App auf „Fehler gefunden? Melden“ oder auf meine E-Mail-Adresse, öffnet sich dein eigenes E-Mail-Programm; gesendet wird nur, was du selbst abschickst. Links zu Quellen (Rechtsinformationssystem des Bundes) öffnen sich außerhalb der App in deinem Browser.</p>
 
 <h2>Update-Prüfung</h2>
-<p>Ist Internet da, ruft die App beim Start (und wenn du sie nach einigen Stunden wieder öffnest) die kleine Datei version.json von walchwalch.github.io (GitHub Pages) ab. Daran erkennt sie, ob eine neuere Version nötig ist. Dabei werden nur die bei jeder Internet-Anfrage üblichen technischen Angaben übertragen (IP-Adresse, Geräte- und Systemtyp); dein Lernstand wird nicht mitgeschickt. GitHub sieht diese Angaben wie bei jedem Seitenaufruf; Rechtsgrundlage und Übermittlung in die USA wie unter „Diese Webseite“. Ich selbst sehe diese Daten nicht und speichere nichts. Ohne Internet funktioniert die App ganz normal.</p>
+<p>Ist Internet da, ruft die App beim Start (und wenn du sie nach einigen Stunden wieder öffnest) die kleine Datei version.json von walchwalch.github.io (GitHub Pages) ab. Daran erkennt sie, ob es eine neue Version gibt und ob sie nötig ist. Dabei werden nur die bei jeder Internet-Anfrage üblichen technischen Angaben übertragen (IP-Adresse, Geräte- und Systemtyp); dein Lernstand wird nicht mitgeschickt. GitHub sieht diese Angaben wie bei jedem Seitenaufruf; Rechtsgrundlage und Übermittlung in die USA wie unter „Diese Webseite“. Ich selbst sehe diese Daten nicht und speichere nichts. Ohne Internet funktioniert die App ganz normal.</p>
 
 <h2>Kauf der Vollversion</h2>
 <p>Die App ist gratis; die Vollversion schaltest du mit einem einmaligen Kauf in der App frei. Der Kauf wird vollständig von Apple über deinen Apple-Account abgewickelt. Die App fragt dazu bei Apple nach dem Preis und danach, ob die Vollversion für deinen Account gekauft ist – beim Start, beim Kauf und wenn du auf „Kauf wiederherstellen“ tippst. Welche Daten Apple dabei verarbeitet, beschreibt die <a href="https://www.apple.com/legal/privacy/">Datenschutzrichtlinie von Apple</a>. Ich erhalte von Apple keine Namen oder Kontaktdaten, nur zusammengefasste, anonyme Statistiken.</p>
@@ -56,6 +62,6 @@ a{color:var(--blue)}hr{border:0;border-top:1px solid var(--line);margin:28px 0}
 <p>Über die App selbst verarbeite ich keine personenbezogenen Daten. Wenn du mir geschrieben hast, hast du das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit und Widerspruch. Bei Fragen zum Datenschutz erreichst du mich unter der oben genannten E-Mail-Adresse. Beschwerden kannst du an die österreichische Datenschutzbehörde richten (<a href="https://www.dsb.gv.at">dsb.gv.at</a>).</p>
 
 <hr>
-<p class="m">Unabhängige Lern-App: kein offizielles Angebot, nicht mit Behörden oder Fischereiverbänden verbunden. Alle Fragen sind eigene Übungsfragen. Offenlegung nach § 25 MedienG: Medieninhaber und Herausgeber Thomas Walch, Wien. <a href="./">Zur Support-Seite</a></p>
+<p class="m">Unabhängige Lern-App: kein offizielles Angebot, nicht mit Behörden oder Fischereiverbänden verbunden. Alle Fragen sind eigene Übungsfragen und nicht aus Prüfungskatalogen übernommen; einzelne Themen können sich decken. Offenlegung nach § 25 MedienG: Medieninhaber und Herausgeber: Thomas Walch, Wien. Unternehmensgegenstand: Entwicklung und Vertrieb von Apps und Spielen. Grundlegende Richtung: Lern- und Übungsinhalte zur Vorbereitung auf die Fischerprüfung in Österreich sowie Schonzeiten und Mindestmaße der Bundesländer zum Nachschlagen, dazu ein persönliches Fangbuch. <a href="./">Zur Support-Seite</a></p>
 </main>
 </html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html><html lang="en" data-l="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dungeon Demons – You are the villain</title>
+<meta name="description" content="Dungeon Demons: build your demon realm in the dark and defend the Hell Gate against the heroes. Play free in your browser now.">
+<meta property="og:title" content="Dungeon Demons"><meta property="og:description" content="You are the villain. Build your realm in the dark – and let the heroes come."><meta property="og:image" content="https://walchwalch.github.io/dungeon-demons/img/s2.webp">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
+<style>
+body{margin:0;background:#0b0506;color:#f3e2c4;font-family:system-ui,-apple-system,sans-serif}
+a{color:#ffb07a}
+.hero{position:relative;min-height:78vh;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:url(img/title_art.webp) center/cover;filter:brightness(.45)}
+.hero>div{position:relative;padding:20px}
+h1{font:bold clamp(40px,7vw,84px) Georgia,serif;color:#ff6a3a;text-shadow:0 0 24px #ff2a0a,0 4px 0 #3a0000;margin:0;letter-spacing:2px}
+.sub{font:italic clamp(16px,2.2vw,22px) Georgia,serif;margin:10px 0 24px}
+.b{display:inline-block;margin:6px;padding:14px 26px;border-radius:12px;font:700 18px system-ui;text-decoration:none}
+.p{background:linear-gradient(#e0a22a,#9a5a0a);color:#2a1000;border:2px solid #ffd84a;box-shadow:0 0 24px #ff8a0a88}
+.s{background:#000a;color:#f3e2c4;border:2px solid #7a4a2a;cursor:default}
+.note{font-size:13px;color:#c8a888;margin-top:8px}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;max-width:1100px;margin:30px auto;padding:0 16px}
+.feat div{background:#170a0c;border:1px solid #5a2a2a;border-radius:14px;padding:16px}
+.feat b{display:block;font:bold 18px Georgia,serif;color:#ffb07a;margin-bottom:4px}
+.shots{display:flex;gap:12px;overflow-x:auto;padding:0 16px 30px;max-width:1100px;margin:0 auto}
+.shots img{height:220px;border-radius:12px;border:2px solid #5a2a2a}
+.lang{position:fixed;top:12px;right:12px;z-index:9;display:flex;background:#000b;border:1px solid #7a4a2a;border-radius:20px;overflow:hidden}.lang button{background:none;border:0;color:#c8a888;font:700 14px system-ui;padding:8px 14px;cursor:pointer}.lang button.on{background:#9a5a0a;color:#fff3d0}
+html[data-l=en] [lang=de],html[data-l=de] [lang=en]{display:none}
+footer{text-align:center;font-size:12px;color:#8a6a5a;padding:20px}
+</style></head><body><div class="lang"><button id="len" onclick="setL('en',1)">EN</button><button id="lde" onclick="setL('de',1)">DE</button></div>
+<div class="hero"><div><h1>DUNGEON DEMONS</h1><div class="sub"><span lang="en">You are the villain. Build your realm in the dark – and let the heroes come.</span><span lang="de">Ihr seid die Bösen. Baut Euer Reich in der Finsternis – und lasst die Helden kommen.</span></div>
+<a class="b p" href="https://dungeon-demons-web.vercel.app/play/">▶ <span lang="en">Play now in your browser</span><span lang="de">Jetzt im Browser spielen</span></a><a class="b s" style="cursor:pointer" href="https://apps.apple.com/app/id6840651818"> <span lang="en">Get it on the App Store</span><span lang="de">Im App Store laden</span></a><a class="b s" style="cursor:pointer" href="https://play.google.com/store/apps/details?id=at.walch.dungeondemons"><span lang="en">Get it on Google Play</span><span lang="de">Bei Google Play laden</span></a>
+<div class="note"><span lang="en">Free · no sign-up · best on your phone in landscape</span><span lang="de">Kostenlos · ohne Anmeldung · am Handy quer am schönsten</span></div></div></div>
+<div class="feat"><div><b><span lang="en">Dig &amp; build</span><span lang="de">Grabt &amp; baut</span></b><span lang="en">Lair, maggot pit, treasury, rune archive – every room lures different demons.</span><span lang="de">Hort, Madengrube, Schatzkammer, Runenarchiv – jeder Raum lockt andere Dämonen an.</span></div>
+<div><b><span lang="en">Defend the Gate</span><span lang="de">Verteidigt die Pforte</span></b><span lang="en">Knights, paladins and wizards storm your realm. Traps, doors and your demon horde await them.</span><span lang="de">Ritter, Paladine und Zauberer stürmen Euer Reich. Fallen, Türen und Eure Dämonenhorde warten.</span></div>
+<div><b><span lang="en">Conquer the lands of the good</span><span lang="de">Erobert die Lande der Guten</span></b><span lang="en">Regions full of fortresses and castles – a campaign full of vile deeds.</span><span lang="de">Regionen voller Festungen und Schlösser – eine Kampagne voller Abscheulichkeiten.</span></div></div>
+<div class="shots"><img src="img/s1.webp" alt="Demons sleeping in the lair"><img src="img/s2.webp" alt="The dungeon with its demons"><img src="img/s3.webp" alt="The Hell Gate"></div>
+<footer>© 2026 Thomas Walch · <a href="impressum.html"><span lang="en">Legal notice</span><span lang="de">Impressum</span></a> · <a href="support.html"><span lang="en">Support</span><span lang="de">Hilfe</span></a> · <a href="datenschutz.html"><span lang="en">Privacy</span><span lang="de">Datenschutz</span></a></footer><script>function setL(l,save){document.documentElement.dataset.l=l;document.documentElement.lang=l;document.getElementById('len').className=l=='en'?'on':'';document.getElementById('lde').className=l=='de'?'on':'';if(save)try{localStorage.setItem('dd_lang',l)}catch(e){}}
+var q=new URLSearchParams(location.search).get('lang'),s=null;try{s=localStorage.getItem('dd_lang')}catch(e){}setL(q=='de'||q=='en'?q:(s=='de'?'de':'en'),q=='de'||q=='en');</script></body></html>

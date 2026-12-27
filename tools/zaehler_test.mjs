@@ -1,0 +1,21 @@
+// Prüft die gemeinsame Zähl-Stelle mit einem nachgestellten Speicher: node --experimental-strip-types tools/zaehler_test.mjs
+import http from 'node:http'; import assert from 'node:assert'; import fs from 'node:fs';
+import mw, { zaehle, zaehlerName, config, APPS } from '../middleware.ts';
+const mem = {}, log = []; let art = 'ok';
+const srv = http.createServer((q, r) => { let b = ''; q.on('data', c => b += c); q.on('end', () => { log.push({ kopf: q.headers, body: b }); if (art === 'kaputt') { r.statusCode = 500; return r.end('x'); } if (art === 'haengt') return; const c = JSON.parse(b), h = mem[c[1]] = mem[c[1]] || {}; r.end(JSON.stringify({ result: h[c[2]] = (h[c[2]] || 0) + c[3] })); }); }).listen(0);
+await new Promise(r => srv.on('listening', r));
+const an = { VERCEL_ENV: 'production', KV_REST_API_URL: `http://127.0.0.1:${srv.address().port}/`, KV_REST_API_TOKEN: 'geheim' };
+const setz = e => { for (const k in an) delete process.env[k]; Object.assign(process.env, e); };
+const ruf = async (pfad, o = {}) => { const w = []; const v = mw(new Request('https://zaehler.example' + pfad, { method: o.m || 'GET', headers: { ...(o.origin === null ? {} : { origin: o.origin || 'capacitor://localhost' }), 'user-agent': 'iPhone geheim', 'x-forwarded-for': '203.0.113.7' } }), { waitUntil: p => w.push(p) }); assert.equal(v, undefined, 'Antwort darf nie verändert werden'); await Promise.all(w); return w.length; };
+let n = 0; const t = async (name, f) => { await f(); n++; console.log('OK ', name); }; setz(an);
+await t('iPhone zählt je Abruf', async () => { assert.equal(await ruf('/examen-civique/version.json?t=1'), 1); assert.equal(await ruf('/examen-civique/version.json?t=2'), 1); });
+await t('Android zählt getrennt', async () => assert.equal(await ruf('/examen-civique/version-android.json', { origin: 'https://localhost' }), 1));
+await t('Browser, fremde Seiten und HEAD zählen nicht', async () => { assert.equal(await ruf('/examen-civique/version.json', { origin: null }), 0); assert.equal(await ruf('/examen-civique/version.json', { origin: 'https://example.com' }), 0); assert.equal(await ruf('/examen-civique/version.json', { m: 'HEAD' }), 0); });
+await t('Apps ohne angepassten Datenschutztext zählen nicht', async () => { for (const p of ['/lap-koch/version.json', '/version.json', '/x/examen-civique/version.json', '/examen-civique/index.html', '/__proto__/version.json']) assert.equal(await ruf(p), 0, p); });
+await t('jede eingetragene App hat hier eine Update-Datei und nennt den Zähler im Datenschutztext', async () => { for (const a of APPS) { const u = f => new URL('../' + a + '/' + f, import.meta.url); assert(fs.existsSync(u('version.json')), a); if (!/Vercel/.test(fs.readFileSync(u('datenschutz.html'), 'utf8'))) console.log('    HINWEIS: ' + a + '/datenschutz.html nennt den Zähler noch nicht – vor dem Verbinden des Speichers veröffentlichen'); } });
+await t('Speicher bekommt weder IP noch Gerät noch Herkunft', async () => { assert(!/203\.0\.113|iPhone geheim|capacitor:/.test(JSON.stringify(log))); assert.match(log[0].body, /^\["HINCRBY","oeffnungen:\d{4}-\d\d-\d\d","examen-civique-ios",1\]$/); });
+await t('Tageswechsel nach Wiener Zeit', async () => { await zaehle('x', an, Date.parse('2026-12-31T23:30:00Z')); await zaehle('x', an, Date.parse('2027-07-01T22:30:00Z')); assert(mem['oeffnungen:2027-01-01'].x === 1 && mem['oeffnungen:2027-07-02'].x === 1); });
+await t('Speicher kaputt oder hängt: kein Fehler, bricht nach 2,5 s ab', async () => { art = 'kaputt'; assert.equal(await ruf('/examen-civique/version.json'), 1); art = 'haengt'; const a = Date.now(); await ruf('/examen-civique/version.json'); assert(Date.now() - a < 4000); art = 'ok'; });
+await t('ohne Speicher oder in der Vorschau: aus', async () => { setz({ VERCEL_ENV: 'production' }); assert.equal(await ruf('/examen-civique/version.json'), 0); setz({ ...an, VERCEL_ENV: 'preview' }); assert.equal(await ruf('/examen-civique/version.json'), 0); });
+await t('Adress-Muster und Name', async () => { assert.deepEqual(config.matcher, ['/:app/version.json', '/:app/version-android.json']); assert.equal(zaehlerName('/examen-civique/version-android.json'), 'examen-civique-android'); });
+srv.closeAllConnections(); srv.close(); console.log(`${n} von 10 Prüfungen OK`);

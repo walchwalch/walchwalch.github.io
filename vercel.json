@@ -1,0 +1,11 @@
+{
+  "framework": null,
+  "installCommand": "echo keine Installation noetig",
+  "buildCommand": "echo Seiten liegen fertig im Ordner",
+  "outputDirectory": ".",
+  "headers": [
+    { "source": "/(.*)", "headers": [{ "key": "Cache-Control", "value": "no-cache" }, { "key": "X-Robots-Tag", "value": "noindex" }] },
+    { "source": "/:app/version.json", "headers": [{ "key": "Access-Control-Allow-Origin", "value": "*" }] },
+    { "source": "/:app/version-android.json", "headers": [{ "key": "Access-Control-Allow-Origin", "value": "*" }] }
+  ]
+}

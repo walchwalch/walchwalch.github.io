@@ -1,10 +1,11 @@
 # Hebt calorama/version.json auf die Zielversion, sobald sie im App Store wirklich überall zu haben ist.
 # Vorher ändert es nichts: Eine zu frühe Mindestversion würde alle Nutzer aussperren, ohne dass sie aktualisieren können.
 # Aufruf: python3 tools/pflicht_update.py <Zielversion>   (Lauf: .github/workflows/calorama-pflicht-update.yml)
+# Andere App: APP_ID, APP_DATEI und APP_LAENDER als Umgebung mitgeben (Muster: examen-civique-pflicht-update.yml). Ohne Angabe gilt Calorama.
 import json, os, sys, time, urllib.request
 from datetime import datetime, timezone
-ZIEL, APP, DATEI = sys.argv[1], '6840788393', 'calorama/version.json'
-LAENDER, WARTEN_H = ['at', 'de', 'ch', 'us', 'gb', 'fr', 'es', 'jp', 'br'], 2
+ZIEL, APP, DATEI = sys.argv[1], os.environ.get('APP_ID', '6840788393'), os.environ.get('APP_DATEI', 'calorama/version.json')
+LAENDER, WARTEN_H = os.environ.get('APP_LAENDER', 'at de ch us gb fr es jp br').split(), 2
 z = lambda v: [int(x) for x in v.split('.')]
 
 def store(land):

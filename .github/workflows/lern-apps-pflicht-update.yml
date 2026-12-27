@@ -22,7 +22,7 @@ jobs:
         if: steps.p.outputs.gesetzt != ''
         run: |
           git config user.name Claude; git config user.email noreply@anthropic.com
-          for s in ${{ steps.p.outputs.gesetzt }}; do git add "$s/version.json"; done
+          for s in ${{ steps.p.outputs.gesetzt }}; do git add "$s/version.json" "$s/index.html"; done
           git commit -qm "Pflicht-Update: ${{ steps.p.outputs.gesetzt }}"; git pull -q --rebase; git push -q || { sleep 10; git pull -q --rebase; git push -q; }
       - name: Webseite neu bauen (ein Push aus einem Ablauf löst das nicht von selbst aus)
         if: steps.p.outputs.gesetzt != '' || github.event_name == 'workflow_dispatch'

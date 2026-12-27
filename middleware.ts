@@ -6,7 +6,7 @@
 export const config = { matcher: ['/:app/version.json', '/:app/version-android.json'] };
 
 // Nur Apps, deren Datenschutztext und Store-Angaben den Zähler schon nennen. Neue App: erst Texte und Angaben ändern, dann hier eintragen.
-export const APPS = ['examen-civique'];
+export const APPS = ['examen-civique', 'deutsch-matura'];
 // So melden sich nur die Apps selbst (iPhone, Android). Browser, Suchmaschinen und Prüf-Abläufe (HEAD) zählen nicht.
 const HERKUNFT = ['capacitor://localhost', 'https://localhost'];
 

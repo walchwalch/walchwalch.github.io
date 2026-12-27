@@ -1,0 +1,49 @@
+# Pflicht-Update für Deutsch Matura Textsorten (Muster: calorama-pflicht-update.yml; Regel von Thomas, 23.12.2026: nach jedem Update die Mindestversion erhöhen).
+# Schaut in den App Store Österreich und schaltet das Update-Fenster ein, sobald ZIEL dort seit 2 Stunden zu haben ist. Danach schaltet er sich selbst ab.
+# Bis zum Einreichen von ZIEL ausgeschaltet. Beim Einreichen einschalten: gh workflow enable deutsch-matura-pflicht-update.yml, danach einmal von Hand starten.
+name: Deutsch Matura Pflicht-Update
+on:
+  schedule: [{ cron: '4,19,34,49 * * * *' }]
+  workflow_dispatch:
+env:
+  ZIEL: '1.1.0'
+  APP_ID: '6846530706'
+  APP_DATEI: deutsch-matura/version.json
+  APP_LAENDER: at
+permissions:
+  contents: write
+  pages: write
+  actions: write
+concurrency: deutsch-matura-pflicht-update
+jobs:
+  pruefen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: |
+          ENDE=$(( $(date +%s) + 5 * 3600 ))
+          while true; do
+            date -u +%H:%M; python3 tools/pflicht_update.py "$ZIEL" || echo "Store nicht erreichbar, nächster Versuch in 10 Minuten"
+            if grep -Eq '^ergebnis=(gesetzt|fertig)$' "$GITHUB_OUTPUT"; then break; fi
+            if [ "$(date +%s)" -ge "$ENDE" ]; then break; fi
+            sleep 600
+          done
+      - name: Speichern
+        if: steps.p.outputs.ergebnis == 'gesetzt'
+        run: |
+          git config user.name Claude; git config user.email noreply@anthropic.com
+          git commit -qm "Deutsch Matura: Pflicht-Update auf $ZIEL" deutsch-matura/version.json; git pull -q --rebase; git push -q || { sleep 10; git pull -q --rebase; git push -q; }
+      - name: Webseite neu bauen (ein Push aus einem Ablauf löst das nicht von selbst aus)
+        if: steps.p.outputs.ergebnis == 'gesetzt' || github.event_name == 'workflow_dispatch'
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+        env: { GH_TOKEN: '${{ github.token }}' }
+      - name: Prüfen, ob die Webseite die neue Mindestversion zeigt, dann abschalten
+        if: steps.p.outputs.ergebnis == 'gesetzt' || steps.p.outputs.ergebnis == 'fertig'
+        run: |
+          for i in $(seq 1 12); do
+            if curl -fsS "https://walchwalch.github.io/deutsch-matura/version.json?t=$RANDOM" | grep -q "\"minVersion\": \"$ZIEL\""; then echo "LIVE $ZIEL"; gh workflow disable deutsch-matura-pflicht-update.yml; exit 0; fi; sleep 15
+          done
+          echo "Webseite zeigt noch die alte Version – baue neu und versuche es beim nächsten Lauf wieder"; gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" || true
+        env: { GH_TOKEN: '${{ github.token }}', GH_REPO: '${{ github.repository }}' }

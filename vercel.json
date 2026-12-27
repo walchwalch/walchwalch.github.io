@@ -3,6 +3,7 @@
   "installCommand": "echo keine Installation noetig",
   "buildCommand": "echo Seiten liegen fertig im Ordner",
   "outputDirectory": ".",
+  "rewrites": [{ "source": "/:app/version-android.json", "destination": "/:app/version.json" }],
   "headers": [
     { "source": "/(.*)", "headers": [{ "key": "Cache-Control", "value": "no-cache" }, { "key": "X-Robots-Tag", "value": "noindex" }] },
     { "source": "/:app/version.json", "headers": [{ "key": "Access-Control-Allow-Origin", "value": "*" }] },

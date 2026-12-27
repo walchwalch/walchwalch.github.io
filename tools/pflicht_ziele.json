@@ -1,0 +1,9 @@
+{
+  "zentralmatura-mathe": { "id": "6826380855", "ziel": "1.1.0" },
+  "staatsbuergerschaftstest": { "id": "6826383497", "ziel": "1.2.0" },
+  "jagdpruefung": { "id": "6826545018", "ziel": "1.1.0" },
+  "lap-elektrotechnik": { "id": "6839073181", "ziel": "1.1.0" },
+  "lap-metalltechnik": { "id": "6844182739", "ziel": "1.1.0" },
+  "lap-installateur": { "id": "6846543038", "ziel": "1.1.0" },
+  "schularbeit-mathe": { "id": "6846036431", "ziel": "1.1.0" }
+}

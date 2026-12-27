@@ -17,6 +17,15 @@ export function zaehlerName(pfad: string): string | null {
   return m && APPS.includes(m[1]) ? m[1] + (m[2] ? '-android' : '-ios') : null;
 }
 
+// Schutz vor nachgebauten Massen-Abrufen (falsche Zahlen, Kosten je Zählung): je Server-Instanz höchstens so viele Zählungen pro Minute.
+// Die Datei selbst wird immer ausgeliefert. Reicht das einmal nicht mehr, hier erhöhen.
+export const JE_MINUTE = 120;
+let fenster = 0, imFenster = 0;
+export function erlaubt(jetzt = Date.now()): boolean {
+  const m = Math.floor(jetzt / 60000); if (m !== fenster) { fenster = m; imFenster = 0; }
+  return ++imFenster <= JE_MINUTE;
+}
+
 export async function zaehle(name: string, env: any, jetzt = Date.now()): Promise<void> {
   try {
     await fetch(String(env.KV_REST_API_URL).replace(/\/$/, ''), {
@@ -34,6 +43,7 @@ export default function middleware(request: Request, context: { waitUntil: (p: P
     if (env.VERCEL_ENV !== 'production' || !env.KV_REST_API_URL || !env.KV_REST_API_TOKEN) return; // ohne Speicher: ausgeschaltet
     const name = zaehlerName(new URL(request.url).pathname);
     if (!name || request.method !== 'GET' || !HERKUNFT.includes(request.headers.get('origin') || '')) return;
+    if (!erlaubt()) return;
     context.waitUntil(zaehle(name, env)); // läuft nach der Antwort weiter, die App wartet nicht darauf
   } catch (e) { /* nie den Update-Hinweis stören */ }
 }

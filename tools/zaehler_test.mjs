@@ -1,6 +1,6 @@
 // Prüft die gemeinsame Zähl-Stelle mit einem nachgestellten Speicher: node --experimental-strip-types tools/zaehler_test.mjs
 import http from 'node:http'; import assert from 'node:assert'; import fs from 'node:fs';
-import mw, { zaehle, zaehlerName, config, APPS } from '../middleware.ts';
+import mw, { zaehle, zaehlerName, config, APPS, erlaubt, JE_MINUTE } from '../middleware.ts';
 const mem = {}, log = []; let art = 'ok';
 const srv = http.createServer((q, r) => { let b = ''; q.on('data', c => b += c); q.on('end', () => { log.push({ kopf: q.headers, body: b }); if (art === 'kaputt') { r.statusCode = 500; return r.end('x'); } if (art === 'haengt') return; const c = JSON.parse(b), h = mem[c[1]] = mem[c[1]] || {}; r.end(JSON.stringify({ result: h[c[2]] = (h[c[2]] || 0) + c[3] })); }); }).listen(0);
 await new Promise(r => srv.on('listening', r));
@@ -16,6 +16,7 @@ await t('jede eingetragene App hat hier eine Update-Datei und nennt den Zähler 
 await t('Speicher bekommt weder IP noch Gerät noch Herkunft', async () => { assert(!/203\.0\.113|iPhone geheim|capacitor:/.test(JSON.stringify(log))); assert.match(log[0].body, /^\["HINCRBY","oeffnungen:\d{4}-\d\d-\d\d","examen-civique-ios",1\]$/); });
 await t('Tageswechsel nach Wiener Zeit', async () => { await zaehle('x', an, Date.parse('2026-12-31T23:30:00Z')); await zaehle('x', an, Date.parse('2027-07-01T22:30:00Z')); assert(mem['oeffnungen:2027-01-01'].x === 1 && mem['oeffnungen:2027-07-02'].x === 1); });
 await t('Speicher kaputt oder hängt: kein Fehler, bricht nach 2,5 s ab', async () => { art = 'kaputt'; assert.equal(await ruf('/examen-civique/version.json'), 1); art = 'haengt'; const a = Date.now(); await ruf('/examen-civique/version.json'); assert(Date.now() - a < 4000); art = 'ok'; });
+await t('Massen-Abrufe: höchstens ' + JE_MINUTE + ' Zählungen je Minute, danach geht es weiter', async () => { const m = 9e12; let k = 0; for (let i = 0; i < 1000; i++) if (erlaubt(m)) k++; assert.equal(k, JE_MINUTE); assert(erlaubt(m + 60000)); });
 await t('ohne Speicher oder in der Vorschau: aus', async () => { setz({ VERCEL_ENV: 'production' }); assert.equal(await ruf('/examen-civique/version.json'), 0); setz({ ...an, VERCEL_ENV: 'preview' }); assert.equal(await ruf('/examen-civique/version.json'), 0); });
 await t('Adress-Muster und Name', async () => { assert.deepEqual(config.matcher, ['/:app/version.json', '/:app/version-android.json']); assert.equal(zaehlerName('/examen-civique/version-android.json'), 'examen-civique-android'); });
-srv.closeAllConnections(); srv.close(); console.log(`${n} von 10 Prüfungen OK`);
+srv.closeAllConnections(); srv.close(); console.log(`${n} von 11 Prüfungen OK`);

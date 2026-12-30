@@ -9,6 +9,7 @@
 *{box-sizing:border-box}body{background:var(--bg);color:var(--fg);font:17px/1.6 system-ui,-apple-system,'Segoe UI',sans-serif;padding:28px 18px 64px;margin:0;overflow-wrap:break-word}
 main{max-width:640px;margin:0 auto}h1{font-size:min(2rem,9vw);line-height:1.15;margin:18px 0 4px;letter-spacing:-.02em}h2{font-size:1.18rem;margin:30px 0 6px}p,ul{margin:0 0 12px}ul{padding-left:1.2rem}
 .m{color:var(--mu)}code{font-size:.88em}a{color:var(--gr);font-weight:600}nav{display:flex;flex-wrap:wrap;gap:4px 16px}nav a,nav b{padding:6px 0;font-size:.95rem}.box{background:var(--box);color:var(--boxt);border-radius:14px;padding:14px 18px;margin:18px 0}hr{border:0;border-top:1px solid var(--li);margin:28px 0}
+form{display:grid;gap:6px;margin:14px 0}form label{font-weight:600;margin-top:6px}textarea,input{font:inherit;color:inherit;background:var(--bg);border:2px solid var(--li);border-radius:12px;padding:11px 13px;width:100%}textarea:focus,input:focus{outline:3px solid #FFC82E;outline-offset:1px}button{font:inherit;font-weight:700;min-height:50px;border:0;border-radius:13px;background:var(--gr);color:var(--bg);padding:0 18px;margin-top:10px;cursor:pointer}button:disabled{opacity:.55}form a{padding:8px 0;font-weight:500}.weg{position:absolute;left:-9999px}#k-meldung{margin:0;font-weight:600}#k-meldung.schlecht{color:#C23A1A}@media (prefers-color-scheme:dark){#k-meldung.schlecht{color:#FF9B7A}}
 </style>
 <main>
 <nav><a href="./" lang="de" hreflang="de">Deutsch</a><a href="en" lang="en" hreflang="en">English</a><b>Français</b><a href="nl" lang="nl" hreflang="nl">Nederlands</a><a href="it" lang="it" hreflang="it">Italiano</a><a href="es" lang="es" hreflang="es">Español</a></nav>
@@ -24,8 +25,23 @@ main{max-width:640px;margin:0 auto}h1{font-size:min(2rem,9vw);line-height:1.15;m
 <li>Une fiche avec toutes les mesures, en image ou en PDF, pour le magasin</li>
 <li>Centimètres et pouces, six langues, fonctionne sans internet</li>
 </ul>
-<h2>Aide et contact</h2>
-<p>Une question, une erreur, une suggestion ? Écris-moi à <a href="mailto:walchwalch@gmail.com">walchwalch@gmail.com</a>.</p>
+<h2 id="kontakt">Aide et contact</h2>
+<p>Une question, une erreur, une suggestion ? Envoie-moi un message ici ou un e-mail à <a href="mailto:walchwalch@gmail.com">walchwalch@gmail.com</a>.</p>
+<form id="formular" novalidate>
+<label for="k-text">Ton message</label><textarea id="k-text" rows="5" maxlength="4000" required></textarea>
+<label for="k-antwort">E-mail ou téléphone pour la réponse</label><input id="k-antwort" type="text" maxlength="160" autocomplete="email" autocapitalize="none" required>
+<div class="weg" aria-hidden="true"><label for="k-firma">Firma</label><input id="k-firma" type="text" tabindex="-1" autocomplete="off"></div>
+<button type="submit">Envoyer le message</button> <a class="m" href="datenschutz-fr">Ce que devient ton message</a>
+<p id="k-meldung" role="status" data-ok="Merci, ton message est bien arrivé. Je réponds dès que possible." data-leer="Remplis le message et un e-mail ou un numéro de téléphone." data-fehl="L’envoi n’a pas marché. Écris-moi plutôt un e-mail."></p>
+</form>
+<script>
+(function(){var s=Date.now(),f=document.getElementById('formular'),g=function(i){return document.getElementById('k-'+i)},m=g('meldung'),k=f.querySelector('button');
+f.addEventListener('submit',function(e){e.preventDefault();var t=g('text').value.trim(),a=g('antwort').value.trim(),gut=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(a)||/^\+?[\d\s()\/.\-]{6,30}$/.test(a);
+if(t.length<3||!gut){m.className='schlecht';m.textContent=m.dataset.leer;g(t.length<3?'text':'antwort').focus();return}
+k.disabled=true;m.textContent='';var ab=new AbortController(),z=setTimeout(function(){ab.abort()},15000);
+fetch('https://walch-apps.vercel.app/api/kontakt',{method:'POST',signal:ab.signal,headers:{'content-type':'application/json'},body:JSON.stringify({app:'fahrradgroesse',sprache:'fr',text:t,antwort:a,firma:g('firma').value,dauer:Date.now()-s})})
+.then(function(r){if(!r.ok)throw 0;f.reset();m.className='gut';m.textContent=m.dataset.ok}).catch(function(){m.className='schlecht';m.textContent=m.dataset.fehl}).then(function(){clearTimeout(z);k.disabled=false})})})();
+</script>
 <h2>Questions fréquentes</h2>
 <p><b>Comment mesurer l’entrejambe ?</b> Pieds nus, dos au mur. Remonte un livre bien à l’horizontale dans l’entrejambe et mesure du sol jusqu’à son bord supérieur. De préférence trois fois.</p>
 <p><b>D’où viennent les chiffres ?</b> La hauteur de cadre est l’entrejambe fois un coefficient, d’après l’ADAC et Linexo. La hauteur de selle est l’entrejambe fois 0,883 à 0,885, d’après l’ADAC et Cycling Weekly. Les fourchettes pour enfants résument cinq tableaux de tailles. Toutes les sources sont dans l’application, sous « Infos ». Les sources citées n’ont ni contrôlé ni recommandé cette application.</p>
@@ -34,7 +50,7 @@ main{max-width:640px;margin:0 auto}h1{font-size:min(2rem,9vw);line-height:1.15;m
 <p><b>Puis-je être remboursé ?</b> L’achat passe par Apple. La demande se fait sur <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</p>
 <p><b>Comment l’application a-t-elle été faite ?</b> Avec l’aide de l’IA, traductions comprises. Les calculs ont été vérifiés avec des exemples. L’application n’a pas été contrôlée par des spécialistes.</p>
 <h2>Mentions légales</h2>
-<p>Éditeur : Thomas Walch, Isbarygasse 20/1/6, 1140 Vienne, Autriche. E-mail : <a href="mailto:walchwalch@gmail.com">walchwalch@gmail.com</a>. Objet : aide au choix de la taille de vélo. Sans lien avec un fabricant ou un magasin de vélos.</p>
+<p>Éditeur : Thomas Walch, Isbarygasse 20/1/6, 1140 Vienne, Autriche. E-mail : <a href="mailto:walchwalch@gmail.com">walchwalch@gmail.com</a>. <a href="#kontakt">Formulaire de contact</a>. Objet : aide au choix de la taille de vélo. Sans lien avec un fabricant ou un magasin de vélos.</p>
 <hr><p><a href="datenschutz-fr">Confidentialité</a></p>
 </main>
 </html>

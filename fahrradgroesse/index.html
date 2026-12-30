@@ -9,6 +9,7 @@
 *{box-sizing:border-box}body{background:var(--bg);color:var(--fg);font:17px/1.6 system-ui,-apple-system,'Segoe UI',sans-serif;padding:28px 18px 64px;margin:0;overflow-wrap:break-word}
 main{max-width:640px;margin:0 auto}h1{font-size:min(2rem,9vw);line-height:1.15;margin:18px 0 4px;letter-spacing:-.02em}h2{font-size:1.18rem;margin:30px 0 6px}p,ul{margin:0 0 12px}ul{padding-left:1.2rem}
 .m{color:var(--mu)}code{font-size:.88em}a{color:var(--gr);font-weight:600}nav{display:flex;flex-wrap:wrap;gap:4px 16px}nav a,nav b{padding:6px 0;font-size:.95rem}.box{background:var(--box);color:var(--boxt);border-radius:14px;padding:14px 18px;margin:18px 0}hr{border:0;border-top:1px solid var(--li);margin:28px 0}
+form{display:grid;gap:6px;margin:14px 0}form label{font-weight:600;margin-top:6px}textarea,input{font:inherit;color:inherit;background:var(--bg);border:2px solid var(--li);border-radius:12px;padding:11px 13px;width:100%}textarea:focus,input:focus{outline:3px solid #FFC82E;outline-offset:1px}button{font:inherit;font-weight:700;min-height:50px;border:0;border-radius:13px;background:var(--gr);color:var(--bg);padding:0 18px;margin-top:10px;cursor:pointer}button:disabled{opacity:.55}form a{padding:8px 0;font-weight:500}.weg{position:absolute;left:-9999px}#k-meldung{margin:0;font-weight:600}#k-meldung.schlecht{color:#C23A1A}@media (prefers-color-scheme:dark){#k-meldung.schlecht{color:#FF9B7A}}
 </style>
 <main>
 <nav><b>Deutsch</b><a href="en" lang="en" hreflang="en">English</a><a href="fr" lang="fr" hreflang="fr">Français</a><a href="nl" lang="nl" hreflang="nl">Nederlands</a><a href="it" lang="it" hreflang="it">Italiano</a><a href="es" lang="es" hreflang="es">Español</a></nav>
@@ -24,8 +25,23 @@ main{max-width:640px;margin:0 auto}h1{font-size:min(2rem,9vw);line-height:1.15;m
 <li>Eine Karte mit allen Maßen als Bild oder PDF fürs Geschäft</li>
 <li>Zentimeter und Zoll, sechs Sprachen, funktioniert ohne Internet</li>
 </ul>
-<h2>Hilfe und Kontakt</h2>
-<p>Fragen, Fehler oder Wünsche? Schreib mir an <a href="mailto:walchwalch@gmail.com">walchwalch@gmail.com</a>.</p>
+<h2 id="kontakt">Hilfe und Kontakt</h2>
+<p>Fragen, Fehler oder Wünsche? Schick mir hier eine Nachricht oder eine E-Mail an <a href="mailto:walchwalch@gmail.com">walchwalch@gmail.com</a>.</p>
+<form id="formular" novalidate>
+<label for="k-text">Deine Nachricht</label><textarea id="k-text" rows="5" maxlength="4000" required></textarea>
+<label for="k-antwort">E-Mail oder Telefonnummer für die Antwort</label><input id="k-antwort" type="text" maxlength="160" autocomplete="email" autocapitalize="none" required>
+<div class="weg" aria-hidden="true"><label for="k-firma">Firma</label><input id="k-firma" type="text" tabindex="-1" autocomplete="off"></div>
+<button type="submit">Nachricht abschicken</button> <a class="m" href="datenschutz">Was mit deiner Nachricht passiert</a>
+<p id="k-meldung" role="status" data-ok="Danke, deine Nachricht ist angekommen. Ich antworte so schnell wie möglich." data-leer="Bitte Nachricht und E-Mail oder Telefonnummer ausfüllen." data-fehl="Das hat nicht geklappt. Bitte schreib mir eine E-Mail."></p>
+</form>
+<script>
+(function(){var s=Date.now(),f=document.getElementById('formular'),g=function(i){return document.getElementById('k-'+i)},m=g('meldung'),k=f.querySelector('button');
+f.addEventListener('submit',function(e){e.preventDefault();var t=g('text').value.trim(),a=g('antwort').value.trim(),gut=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(a)||/^\+?[\d\s()\/.\-]{6,30}$/.test(a);
+if(t.length<3||!gut){m.className='schlecht';m.textContent=m.dataset.leer;g(t.length<3?'text':'antwort').focus();return}
+k.disabled=true;m.textContent='';var ab=new AbortController(),z=setTimeout(function(){ab.abort()},15000);
+fetch('https://walch-apps.vercel.app/api/kontakt',{method:'POST',signal:ab.signal,headers:{'content-type':'application/json'},body:JSON.stringify({app:'fahrradgroesse',sprache:'de',text:t,antwort:a,firma:g('firma').value,dauer:Date.now()-s})})
+.then(function(r){if(!r.ok)throw 0;f.reset();m.className='gut';m.textContent=m.dataset.ok}).catch(function(){m.className='schlecht';m.textContent=m.dataset.fehl}).then(function(){clearTimeout(z);k.disabled=false})})})();
+</script>
 <h2>Häufige Fragen</h2>
 <p><b>Wie messe ich die Schrittlänge?</b> Barfuß mit dem Rücken an die Wand. Ein Buch waagrecht in den Schritt drücken und vom Boden bis zur Oberkante messen. Am besten dreimal.</p>
 <p><b>Woher kommen die Zahlen?</b> Rahmenhöhe ist Schrittlänge mal Faktor, nach ADAC und Linexo. Sitzhöhe ist Schrittlänge mal 0,883 bis 0,885, nach ADAC und Cycling Weekly. Die Kinderrad-Bereiche sind aus fünf Größentabellen zusammengefasst. In der App stehen alle Quellen unter „Infos“. Die genannten Quellen haben diese App weder geprüft noch empfohlen.</p>
@@ -34,7 +50,7 @@ main{max-width:640px;margin:0 auto}h1{font-size:min(2rem,9vw);line-height:1.15;m
 <p><b>Bekomme ich mein Geld zurück?</b> Den Kauf wickelt Apple ab. Eine Erstattung beantragst du unter <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</p>
 <p><b>Wie ist die App entstanden?</b> Mit Hilfe von KI, auch die Übersetzungen. Die Rechnungen sind mit Beispielen nachgeprüft. Fachleute haben die App nicht geprüft.</p>
 <h2>Impressum</h2>
-<p>Medieninhaber und Herausgeber: Thomas Walch, Isbarygasse 20/1/6, 1140 Wien, Österreich. E-Mail: <a href="mailto:walchwalch@gmail.com">walchwalch@gmail.com</a>. Zweck: Hilfe bei der Wahl der Fahrradgröße. Nicht verbunden mit Fahrradherstellern oder Händlern.</p>
+<p>Medieninhaber und Herausgeber: Thomas Walch, Isbarygasse 20/1/6, 1140 Wien, Österreich. E-Mail: <a href="mailto:walchwalch@gmail.com">walchwalch@gmail.com</a>. <a href="#kontakt">Kontaktformular</a>. Zweck: Hilfe bei der Wahl der Fahrradgröße. Nicht verbunden mit Fahrradherstellern oder Händlern.</p>
 <hr><p><a href="datenschutz">Datenschutz</a></p>
 </main>
 </html>

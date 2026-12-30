@@ -9,6 +9,7 @@
 *{box-sizing:border-box}body{background:var(--bg);color:var(--fg);font:17px/1.6 system-ui,-apple-system,'Segoe UI',sans-serif;padding:28px 18px 64px;margin:0;overflow-wrap:break-word}
 main{max-width:640px;margin:0 auto}h1{font-size:min(2rem,9vw);line-height:1.15;margin:18px 0 4px;letter-spacing:-.02em}h2{font-size:1.18rem;margin:30px 0 6px}p,ul{margin:0 0 12px}ul{padding-left:1.2rem}
 .m{color:var(--mu)}code{font-size:.88em}a{color:var(--gr);font-weight:600}nav{display:flex;flex-wrap:wrap;gap:4px 16px}nav a,nav b{padding:6px 0;font-size:.95rem}.box{background:var(--box);color:var(--boxt);border-radius:14px;padding:14px 18px;margin:18px 0}hr{border:0;border-top:1px solid var(--li);margin:28px 0}
+form{display:grid;gap:6px;margin:14px 0}form label{font-weight:600;margin-top:6px}textarea,input{font:inherit;color:inherit;background:var(--bg);border:2px solid var(--li);border-radius:12px;padding:11px 13px;width:100%}textarea:focus,input:focus{outline:3px solid #FFC82E;outline-offset:1px}button{font:inherit;font-weight:700;min-height:50px;border:0;border-radius:13px;background:var(--gr);color:var(--bg);padding:0 18px;margin-top:10px;cursor:pointer}button:disabled{opacity:.55}form a{padding:8px 0;font-weight:500}.weg{position:absolute;left:-9999px}#k-meldung{margin:0;font-weight:600}#k-meldung.schlecht{color:#C23A1A}@media (prefers-color-scheme:dark){#k-meldung.schlecht{color:#FF9B7A}}
 </style>
 <main>
 <nav><a href="./" lang="de" hreflang="de">Deutsch</a><a href="en" lang="en" hreflang="en">English</a><a href="fr" lang="fr" hreflang="fr">Français</a><a href="nl" lang="nl" hreflang="nl">Nederlands</a><a href="it" lang="it" hreflang="it">Italiano</a><b>Español</b></nav>
@@ -24,8 +25,23 @@ main{max-width:640px;margin:0 auto}h1{font-size:min(2rem,9vw);line-height:1.15;m
 <li>Una ficha con todas las medidas, como imagen o PDF, para la tienda</li>
 <li>Centímetros y pulgadas, seis idiomas, funciona sin internet</li>
 </ul>
-<h2>Ayuda y contacto</h2>
-<p>¿Preguntas, errores o sugerencias? Escríbeme a <a href="mailto:walchwalch@gmail.com">walchwalch@gmail.com</a>.</p>
+<h2 id="kontakt">Ayuda y contacto</h2>
+<p>¿Preguntas, errores o sugerencias? Envíame un mensaje desde aquí o un correo a <a href="mailto:walchwalch@gmail.com">walchwalch@gmail.com</a>.</p>
+<form id="formular" novalidate>
+<label for="k-text">Tu mensaje</label><textarea id="k-text" rows="5" maxlength="4000" required></textarea>
+<label for="k-antwort">Correo o teléfono para la respuesta</label><input id="k-antwort" type="text" maxlength="160" autocomplete="email" autocapitalize="none" required>
+<div class="weg" aria-hidden="true"><label for="k-firma">Firma</label><input id="k-firma" type="text" tabindex="-1" autocomplete="off"></div>
+<button type="submit">Enviar mensaje</button> <a class="m" href="datenschutz-es">Qué pasa con tu mensaje</a>
+<p id="k-meldung" role="status" data-ok="Gracias, tu mensaje ha llegado. Respondo lo antes posible." data-leer="Rellena el mensaje y un correo o un teléfono." data-fehl="No ha funcionado. Escríbeme mejor un correo."></p>
+</form>
+<script>
+(function(){var s=Date.now(),f=document.getElementById('formular'),g=function(i){return document.getElementById('k-'+i)},m=g('meldung'),k=f.querySelector('button');
+f.addEventListener('submit',function(e){e.preventDefault();var t=g('text').value.trim(),a=g('antwort').value.trim(),gut=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(a)||/^\+?[\d\s()\/.\-]{6,30}$/.test(a);
+if(t.length<3||!gut){m.className='schlecht';m.textContent=m.dataset.leer;g(t.length<3?'text':'antwort').focus();return}
+k.disabled=true;m.textContent='';var ab=new AbortController(),z=setTimeout(function(){ab.abort()},15000);
+fetch('https://walch-apps.vercel.app/api/kontakt',{method:'POST',signal:ab.signal,headers:{'content-type':'application/json'},body:JSON.stringify({app:'fahrradgroesse',sprache:'es',text:t,antwort:a,firma:g('firma').value,dauer:Date.now()-s})})
+.then(function(r){if(!r.ok)throw 0;f.reset();m.className='gut';m.textContent=m.dataset.ok}).catch(function(){m.className='schlecht';m.textContent=m.dataset.fehl}).then(function(){clearTimeout(z);k.disabled=false})})})();
+</script>
 <h2>Preguntas frecuentes</h2>
 <p><b>¿Cómo mido la entrepierna?</b> Pies descalzos y la espalda contra la pared. Sube un libro en horizontal hasta la entrepierna y mide desde el suelo hasta su borde superior. Mejor tres veces.</p>
 <p><b>¿De dónde salen los números?</b> La talla del cuadro es la entrepierna por un factor, según ADAC y Linexo. La altura del sillín es la entrepierna por 0,883 a 0,885, según ADAC y Cycling Weekly. Los rangos para niños resumen cinco tablas de tallas. Todas las fuentes están en la app, en «Info». Las fuentes citadas no han revisado ni recomendado esta app.</p>
@@ -34,7 +50,7 @@ main{max-width:640px;margin:0 auto}h1{font-size:min(2rem,9vw);line-height:1.15;m
 <p><b>¿Me devuelven el dinero?</b> La compra la gestiona Apple. El reembolso se pide en <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</p>
 <p><b>¿Cómo se ha hecho la app?</b> Con ayuda de la IA, también las traducciones. Los cálculos se han comprobado con ejemplos. La app no ha sido revisada por expertos.</p>
 <h2>Aviso legal</h2>
-<p>Editor: Thomas Walch, Isbarygasse 20/1/6, 1140 Viena, Austria. Correo: <a href="mailto:walchwalch@gmail.com">walchwalch@gmail.com</a>. Finalidad: ayuda para elegir la talla de la bici. Sin relación con ningún fabricante ni tienda de bicicletas.</p>
+<p>Editor: Thomas Walch, Isbarygasse 20/1/6, 1140 Viena, Austria. Correo: <a href="mailto:walchwalch@gmail.com">walchwalch@gmail.com</a>. <a href="#kontakt">Formulario de contacto</a>. Finalidad: ayuda para elegir la talla de la bici. Sin relación con ningún fabricante ni tienda de bicicletas.</p>
 <hr><p><a href="datenschutz-es">Privacidad</a></p>
 </main>
 </html>

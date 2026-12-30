@@ -9,6 +9,7 @@
 *{box-sizing:border-box}body{background:var(--bg);color:var(--fg);font:17px/1.6 system-ui,-apple-system,'Segoe UI',sans-serif;padding:28px 18px 64px;margin:0;overflow-wrap:break-word}
 main{max-width:640px;margin:0 auto}h1{font-size:min(2rem,9vw);line-height:1.15;margin:18px 0 4px;letter-spacing:-.02em}h2{font-size:1.18rem;margin:30px 0 6px}p,ul{margin:0 0 12px}ul{padding-left:1.2rem}
 .m{color:var(--mu)}code{font-size:.88em}a{color:var(--gr);font-weight:600}nav{display:flex;flex-wrap:wrap;gap:4px 16px}nav a,nav b{padding:6px 0;font-size:.95rem}.box{background:var(--box);color:var(--boxt);border-radius:14px;padding:14px 18px;margin:18px 0}hr{border:0;border-top:1px solid var(--li);margin:28px 0}
+form{display:grid;gap:6px;margin:14px 0}form label{font-weight:600;margin-top:6px}textarea,input{font:inherit;color:inherit;background:var(--bg);border:2px solid var(--li);border-radius:12px;padding:11px 13px;width:100%}textarea:focus,input:focus{outline:3px solid #FFC82E;outline-offset:1px}button{font:inherit;font-weight:700;min-height:50px;border:0;border-radius:13px;background:var(--gr);color:var(--bg);padding:0 18px;margin-top:10px;cursor:pointer}button:disabled{opacity:.55}form a{padding:8px 0;font-weight:500}.weg{position:absolute;left:-9999px}#k-meldung{margin:0;font-weight:600}#k-meldung.schlecht{color:#C23A1A}@media (prefers-color-scheme:dark){#k-meldung.schlecht{color:#FF9B7A}}
 </style>
 <main>
 <nav><a href="./" lang="de" hreflang="de">Deutsch</a><b>English</b><a href="fr" lang="fr" hreflang="fr">Français</a><a href="nl" lang="nl" hreflang="nl">Nederlands</a><a href="it" lang="it" hreflang="it">Italiano</a><a href="es" lang="es" hreflang="es">Español</a></nav>
@@ -24,8 +25,23 @@ main{max-width:640px;margin:0 auto}h1{font-size:min(2rem,9vw);line-height:1.15;m
 <li>A card with all measurements as an image or PDF for the shop</li>
 <li>Centimetres and inches, six languages, works offline</li>
 </ul>
-<h2>Help and contact</h2>
-<p>Questions, mistakes or suggestions? Write to me at <a href="mailto:walchwalch@gmail.com">walchwalch@gmail.com</a>.</p>
+<h2 id="kontakt">Help and contact</h2>
+<p>Questions, mistakes or suggestions? Send me a message here or an email to <a href="mailto:walchwalch@gmail.com">walchwalch@gmail.com</a>.</p>
+<form id="formular" novalidate>
+<label for="k-text">Your message</label><textarea id="k-text" rows="5" maxlength="4000" required></textarea>
+<label for="k-antwort">Email or phone number for the reply</label><input id="k-antwort" type="text" maxlength="160" autocomplete="email" autocapitalize="none" required>
+<div class="weg" aria-hidden="true"><label for="k-firma">Firma</label><input id="k-firma" type="text" tabindex="-1" autocomplete="off"></div>
+<button type="submit">Send message</button> <a class="m" href="datenschutz-en">What happens to your message</a>
+<p id="k-meldung" role="status" data-ok="Thanks, your message has arrived. I’ll reply as soon as I can." data-leer="Please fill in your message and an email or phone number." data-fehl="That didn’t work. Please send me an email instead."></p>
+</form>
+<script>
+(function(){var s=Date.now(),f=document.getElementById('formular'),g=function(i){return document.getElementById('k-'+i)},m=g('meldung'),k=f.querySelector('button');
+f.addEventListener('submit',function(e){e.preventDefault();var t=g('text').value.trim(),a=g('antwort').value.trim(),gut=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(a)||/^\+?[\d\s()\/.\-]{6,30}$/.test(a);
+if(t.length<3||!gut){m.className='schlecht';m.textContent=m.dataset.leer;g(t.length<3?'text':'antwort').focus();return}
+k.disabled=true;m.textContent='';var ab=new AbortController(),z=setTimeout(function(){ab.abort()},15000);
+fetch('https://walch-apps.vercel.app/api/kontakt',{method:'POST',signal:ab.signal,headers:{'content-type':'application/json'},body:JSON.stringify({app:'fahrradgroesse',sprache:'en',text:t,antwort:a,firma:g('firma').value,dauer:Date.now()-s})})
+.then(function(r){if(!r.ok)throw 0;f.reset();m.className='gut';m.textContent=m.dataset.ok}).catch(function(){m.className='schlecht';m.textContent=m.dataset.fehl}).then(function(){clearTimeout(z);k.disabled=false})})})();
+</script>
 <h2>Common questions</h2>
 <p><b>How do I measure my inseam (inside leg)?</b> Stand barefoot with your back to the wall. Push a book up between your legs, keeping it level, and measure from the floor to its top edge. Three times is best.</p>
 <p><b>Where do the numbers come from?</b> Frame size is inseam times a factor, from ADAC and Linexo. Saddle height is inseam times 0.883 to 0.885, from ADAC and Cycling Weekly. The ranges for kids’ bikes are summarised from five size charts. All sources are listed in the app under “Info”. The sources named have neither checked nor recommended this app.</p>
@@ -34,7 +50,7 @@ main{max-width:640px;margin:0 auto}h1{font-size:min(2rem,9vw);line-height:1.15;m
 <p><b>Can I get a refund?</b> Apple handles the purchase. You can ask for a refund at <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</p>
 <p><b>How was the app made?</b> With the help of AI, including the translations. The calculations were checked with examples. The app has not been reviewed by experts.</p>
 <h2>Legal notice</h2>
-<p>Media owner and publisher: Thomas Walch, Isbarygasse 20/1/6, 1140 Vienna, Austria. Email: <a href="mailto:walchwalch@gmail.com">walchwalch@gmail.com</a>. Purpose: help with choosing the right bike size. Not affiliated with any bike maker or shop.</p>
+<p>Media owner and publisher: Thomas Walch, Isbarygasse 20/1/6, 1140 Vienna, Austria. Email: <a href="mailto:walchwalch@gmail.com">walchwalch@gmail.com</a>. <a href="#kontakt">Contact form</a>. Purpose: help with choosing the right bike size. Not affiliated with any bike maker or shop.</p>
 <hr><p><a href="datenschutz-en">Privacy</a></p>
 </main>
 </html>

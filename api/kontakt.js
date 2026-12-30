@@ -11,9 +11,10 @@ const APPS = ['fahrradgroesse'];
 const JE_ABSENDER = 4, FENSTER = 6e5, JE_MINUTE = 30, SALZ = crypto.randomBytes(16); let wer = new Map(), minute = 0, inMinute = 0;
 function gebremst(ip, jetzt = Date.now()) {
   const m = Math.floor(jetzt / 6e4); if (m !== minute) { minute = m; inMinute = 0; for (const [k, l] of wer) { const r = l.filter(t => jetzt - t < FENSTER); if (r.length) wer.set(k, r); else wer.delete(k); } }
-  if (++inMinute > JE_MINUTE) return true;
   const k = crypto.createHmac('sha256', SALZ).update(String(ip || '?')).digest('base64').slice(0, 16), l = (wer.get(k) || []).filter(t => jetzt - t < FENSTER);
-  if (l.length >= JE_ABSENDER) return true; l.push(jetzt); wer.set(k, l); return false;
+  if (l.length >= JE_ABSENDER) return true; // zuerst der Absender: Seine abgewiesenen Versuche verbrauchen nicht die Minute der anderen
+  if (++inMinute > JE_MINUTE) return true;
+  l.push(jetzt); wer.set(k, l); return false;
 }
 
 async function redis(befehle, env) {

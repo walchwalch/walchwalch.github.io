@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="de-AT">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Facharbeiter Landwirtschaft – Datenschutz</title>
+<style>
+:root{--bg:#fff;--fg:#16281B;--muted:#55635A;--line:#D9DED7;--link:#1F5A2E;--box:#FDF0CC;--boxt:#3B2E07}
+@media (prefers-color-scheme: dark){:root{--bg:#121A14;--fg:#EEF3EC;--muted:#A9B7AB;--line:#34443A;--link:#9AD3A6;--box:#43340F;--boxt:#FBEBC0;color-scheme:dark}}
+body{background:var(--bg);color:var(--fg);font:17px/1.6 system-ui,-apple-system,'Segoe UI',sans-serif;padding:32px 16px 64px;margin:0}
+main{max-width:640px;margin:0 auto}h1{font-family:Georgia,serif;font-size:min(1.9rem,8vw);line-height:1.2;text-wrap:balance;margin:0 0 4px}
+h2{font-size:1.15rem;margin:30px 0 6px}p,ul{margin:0 0 12px}.m{color:var(--muted);font-size:.95rem}code{font-size:.9em}
+a{color:var(--link)}hr{border:0;border-top:1px solid var(--line);margin:28px 0}summary{font-weight:700;cursor:pointer;padding:12px 0}
+.box{background:var(--box);color:var(--boxt);border-radius:14px;padding:14px 18px 4px;margin:18px 0}
+</style>
+<main>
+<h1>Datenschutzerklärung</h1>
+<p class="m">App „Facharbeiter Landwirtschaft“ und diese Webseite. Stand: Dezember 2026</p>
+<p>Verantwortlich bin ich als Anbieter dieser App. Name, Adresse und E-Mail stehen im <a href="#impressum">Impressum</a> am Ende dieser Seite.</p>
+<h2>Kurz gesagt</h2>
+<p>Die App läuft ohne Konto, ohne Werbung und ohne Ortung. Dein Lernstand bleibt auf deinem Gerät. Beim mündlichen Üben wird nichts aufgenommen, die App fragt nicht nach dem Mikrofon. Einzige Verbindung ist die Update-Prüfung. Dabei wird auch gezählt, wie oft die App geöffnet wird, ohne zu wissen, von wem. Das Zählen kannst du ausschalten.</p>
+<h2>Was die App auf deinem Gerät speichert</h2>
+<p>Nur auf deinem Gerät: Bundesland, Prüfungstermin, Minuten am Tag und ob Öffnungen gezählt werden (<code>fal-wahl-v1</code>). Je Foto (<code>fal-bilder-v1</code>), Frage (<code>fal-fragen-v1</code>), Rechenart (<code>fal-rechnen-v1</code>) und mündlicher Frage (<code>fal-muendlich-v1</code>): Lernstufe, letzter und nächster Übungstag. Was du heute geübt hast und an welchen der letzten 60 Tage du fertig warst (<code>fal-tag-v1</code>). Angefangene Proben mit deinen Antworten (<code>fal-lauf-v1</code>) und deine letzten 30 Ergebnisse mit Antworten und Datum (<code>fal-ergebnisse-v1</code>). Deine Häkchen in der Checkliste (<code>fal-arbeit-v1</code>).</p>
+<p>Dazu der Tag, an dem du den Hinweis beim ersten Start gelesen hast (<code>fal-hinweis-v1</code>), das Datum des ersten Starts (<code>rv_first</code>, damit die Bewertungsfrage frühestens nach drei Tagen kommt) und der Zeitpunkt der letzten Bewertungsfrage (<code>rv_last</code>).</p>
+<p>Eine zweite Kopie deines Lernstands liegt im privaten Speicher der App (<code>fal-kopie</code>), falls iOS bei wenig Platz den ersten leert, dazu ein Merker, ob diese Kopie noch geprüft werden muss (<code>fal-kopie-offen</code>). Nichts davon wird an mich oder Dritte übertragen. Wenn du dein iPhone sicherst, zum Beispiel mit iCloud, kann der Stand in deiner eigenen Sicherung enthalten sein.</p>
+<p>„Stand löschen“ entfernt alles davon außer dem Hinweis-Tag, dem Schalter „Öffnungen mitzählen“ und den beiden Daten zur Bewertungsfrage. Diese verschwinden, wenn du die App löschst. Die Speicherung ist für die Funktionen der App nötig.</p>
+<h2>Update-Prüfung und Zahl der Öffnungen</h2>
+<p>Ist Internet da, liest die App beim Start und danach höchstens einmal pro Stunde eine kleine Datei (version.json) von einem Server der Vercel Inc. (USA). So erkennt sie, ob ein Update nötig ist, und zeigt dann „Bitte aktualisieren“. In diesem Fall geht es erst nach dem kostenlosen Update weiter.</p>
+<p>Bei jedem Abruf erhöht der Server die Tagessumme der Öffnungen auf dem iPhone um 1, für alle zusammen. Er speichert dafür weder IP-Adresse noch Kennung noch Gerätetyp, und die App schickt nichts zusätzlich mit. Gespeichert wird die Summe bei Upstash (Server in Frankfurt). Aus der Zahl kann niemand auf eine Person schließen. Vercel erhält nur die üblichen technischen Angaben jeder Internet-Anfrage (IP-Adresse, Geräte- und Systemtyp, Uhrzeit). Wie lange Vercel diese Angaben in Protokollen aufbewahrt, legt Vercel fest. Ich werte sie nicht aus. Die Tagessummen enthalten keine Personendaten und bleiben ohne feste Frist gespeichert.</p>
+<p>Unter „Infos“ kannst du „Öffnungen mitzählen“ ausschalten. Dann liest die App dieselbe Datei bei GitHub Pages (GitHub, Inc., USA). Das macht sie auch, wenn der Server nicht antwortet oder wenn er ein Update verlangt. Dort wird nicht gezählt. Lernstand und Antworten werden nie mitgeschickt.</p>
+<p>Zweck ist, dich vor veralteten oder fehlerhaften Inhalten zu schützen und zu sehen, ob die App benutzt wird (Art. 6 Abs. 1 lit. f DSGVO). Für die Übermittlung in die USA stützen sich Vercel und GitHub auf das EU-US Data Privacy Framework. Näheres: <a href="https://vercel.com/legal/privacy-policy">Datenschutzerklärung von Vercel</a>.</p>
+<h2>Fehler melden und Kontakt per E-Mail</h2>
+<p>Tippst du in der App auf „Fehler gefunden? Melden“, öffnet sich dein eigenes E-Mail-Programm mit einer vorbereiteten Nachricht. Gesendet wird nur, was du selbst abschickst.</p>
+<p>Bekomme ich eine E-Mail von dir, verarbeite ich deine Adresse und den Inhalt, um zu antworten (Art. 6 Abs. 1 lit. b bzw. f DSGVO). Die Nachricht bleibt so lange gespeichert, wie es für die Antwort und mögliche Rückfragen nötig ist, und wird danach gelöscht. Mein Postfach liegt bei Google (Gmail); dabei können Daten in die USA übermittelt werden, gestützt auf das EU-US Data Privacy Framework.</p>
+<h2>Kauf über den App Store</h2>
+<p>Den Kauf wickelt Apple ab. Ich erhalte von Apple keine Namen oder Kontaktdaten, sondern zusammengefasste Verkaufs- und Nutzungsstatistiken. Hast du in den iOS-Einstellungen „Mit App-Entwicklern teilen“ eingeschaltet, gibt mir Apple zusätzlich Absturzberichte ohne deinen Namen weiter (Gerätetyp, iOS-Version, Zeitpunkt, technische Fehlerdaten). Bewertungen im App Store sehe ich mit dem Namen, den du dort angibst. Beides nutze ich nur, um Fehler zu beheben und die App zu verbessern (Art. 6 Abs. 1 lit. f DSGVO). Gelegentlich zeigt die App das Bewertungsfenster von Apple; eine Bewertung läuft vollständig über Apple. Die Bewertungsfrage kannst du in den iOS-Einstellungen unter „App Store“ ausschalten. Näheres: <a href="https://www.apple.com/legal/privacy/">Datenschutzrichtlinie von Apple</a>.</p>
+<h2>Links in der App</h2>
+<p>Tippst du in der App auf einen Link (Gesetz, Foto-Original, Lizenz, diese Seite oder „App bewerten“), öffnet sich die Seite in deinem Browser bzw. im App Store; dafür gelten die Datenschutzhinweise des jeweiligen Anbieters.</p>
+<h2>Diese Webseite</h2>
+<p>Diese Seite liegt bei GitHub Pages (GitHub, Inc., USA). Beim Aufruf verarbeitet GitHub technisch nötige Daten wie deine IP-Adresse in Server-Protokollen, um die Seite auszuliefern und vor Missbrauch zu schützen (Art. 6 Abs. 1 lit. f DSGVO). Die Übermittlung in die USA stützt sich auf das EU-US Data Privacy Framework. Ich selbst sehe diese Daten nicht. Wie lange GitHub sie aufbewahrt, legt GitHub fest. Näheres: <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement">Datenschutzerklärung von GitHub</a>.</p>
+<h2>Deine Rechte</h2>
+<p>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung und Datenübertragbarkeit. Über die App selbst erhalte ich keine Personendaten von dir (zur Update-Prüfung siehe oben). Beschwerden kannst du bei der österreichischen Datenschutzbehörde einreichen (<a href="https://www.dsb.gv.at">dsb.gv.at</a>).</p>
+<p><b>Widerspruch:</b> Wo ich mich auf Art. 6 Abs. 1 lit. f DSGVO stütze, kannst du jederzeit widersprechen. Eine kurze E-Mail genügt. Das Zählen der Öffnungen schaltest du in der App unter „Infos“ selbst aus.</p>
+<hr><p><a href="./">Zurück zur Hilfe-Seite</a></p>
+<details id="impressum"><summary>Impressum</summary>
+<p>Thomas Walch<br>Isbarygasse 20/1/6<br>1140 Wien, Österreich<br>E-Mail: <a href="mailto:walchwalch@gmail.com">walchwalch@gmail.com</a></p>
+<p>Anbieter, Medieninhaber und Herausgeber (§ 25 Mediengesetz), Einzelperson, Wien. Unternehmensgegenstand: Entwicklung und Vertrieb von Lern-Apps. Grundlegende Richtung: Übungen zur Vorbereitung auf die Facharbeiterprüfung in der Landwirtschaft in Österreich.</p></details>
+<script>function a(){if(location.hash==='#impressum'){var d=document.getElementById('impressum');d.open=true;d.scrollIntoView()}}a();addEventListener('hashchange',a)</script>
+</main>
+</html>

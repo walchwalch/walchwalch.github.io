@@ -1,5 +1,5 @@
 const crypto = require('crypto');
-// Gibt die Öffnungen der letzten Tage aus, alle Apps aus dem gemeinsamen Speicher „app-oeffnungen“ – nur für den Ablauf „App-Dashboard Daten“ auf GitHub.
+// Gibt die Öffnungen und die ungefähre Zahl der Geräte („Leute“) der letzten Tage aus, alle Apps aus dem gemeinsamen Speicher „app-oeffnungen“ – nur für den Ablauf „App-Dashboard Daten“ auf GitHub.
 // Kein Passwort: GitHub stellt dem Ablauf einen kurzlebigen, signierten Ausweis aus (OIDC). Gleiches Vorgehen wie calorama/server/api/zahlen.js. Gleiche Datei: Repo murmeln, api/oeffnungen.js.
 const ISS = 'https://token.actions.githubusercontent.com', AUD = 'apps-oeffnungen';
 const REPO = 'walchwalch/zentralmatura-mathe-geloest', REF = 'refs/heads/main', TAGE = 14;
@@ -30,11 +30,11 @@ const tagWien = ms => new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Vienn
 async function lesen(env, jetzt = Date.now()) {
   const tage = []; for (let i = 0; i < TAGE; i++) { const t = tagWien(jetzt - i * 864e5); if (!tage.includes(t)) tage.push(t); }
   const r = await fetch(String(env.KV_REST_API_URL).replace(/\/$/, '') + '/pipeline', { method: 'POST', signal: AbortSignal.timeout(8000),
-    headers: { Authorization: 'Bearer ' + env.KV_REST_API_TOKEN, 'content-type': 'application/json' }, body: JSON.stringify(tage.map(t => ['HGETALL', 'oeffnungen:' + t])) });
+    headers: { Authorization: 'Bearer ' + env.KV_REST_API_TOKEN, 'content-type': 'application/json' }, body: JSON.stringify(['oeffnungen:', 'leute:'].flatMap(w => tage.map(t => ['HGETALL', w + t]))) });
   if (!r.ok) throw new Error('speicher ' + r.status);
-  const out = {};
-  (await r.json()).forEach((z, i) => { const a = (z && z.result) || [], o = {}; for (let j = 0; j + 1 < a.length; j += 2) o[a[j]] = Number(a[j + 1]) || 0; if (Object.keys(o).length) out[tage[i]] = o; });
-  return out; // Tage ohne Zahl fehlen absichtlich (keine 0 vortäuschen)
+  const out = { tage: {}, leute: {} };
+  (await r.json()).forEach((z, i) => { const a = (z && z.result) || [], o = {}; for (let j = 0; j + 1 < a.length; j += 2) o[a[j]] = Number(a[j + 1]) || 0; if (Object.keys(o).length) out[i < tage.length ? 'tage' : 'leute'][tage[i % tage.length]] = o; });
+  return out; // tage = Öffnungen, leute = ungefähre Zahl der Geräte. Tage ohne Zahl fehlen absichtlich (keine 0 vortäuschen)
 }
 
 module.exports = async function handler(req, res) {
@@ -44,6 +44,6 @@ module.exports = async function handler(req, res) {
   try { ok = await ausweisOk(String(req.headers.authorization || '').replace(/^Bearer /, '')); } catch (e) { return res.status(503).json({ error: 'ausweis' }); }
   if (!ok) return res.status(401).json({ error: 'ausweis' });
   if (!process.env.KV_REST_API_URL) return res.status(503).json({ error: 'kein speicher' });
-  try { return res.status(200).json({ tage: await lesen(process.env) }); } catch (e) { console.error('oeffnungen', e && e.message); return res.status(500).json({ error: 'speicher' }); }
+  try { return res.status(200).json(await lesen(process.env)); } catch (e) { console.error('oeffnungen', e && e.message); return res.status(500).json({ error: 'speicher' }); }
 };
 module.exports._test = { lesen };

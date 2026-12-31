@@ -8,7 +8,7 @@ on:
   schedule: [{ cron: '2,17,32,47 * * * *' }]
   workflow_dispatch:
 env:
-  ZIEL: 1.0.5
+  ZIEL: 1.0.7
 permissions:
   contents: write
   pages: write
@@ -33,7 +33,9 @@ jobs:
         if: steps.p.outputs.ergebnis == 'gesetzt'
         run: |
           git config user.name Claude; git config user.email noreply@anthropic.com
-          git commit -qm "Calorama: Pflicht-Update auf $ZIEL" calorama/version.json; git pull -q --rebase; git push -q || { sleep 10; git pull -q --rebase; git push -q; }
+          # neues Symbol auf der Webseite erst, wenn die neue Version im Store ist (Thomas, 31.12.2026)
+          if [ -f calorama/app/og-107.jpg ]; then git mv -f calorama/app/og-107.jpg calorama/app/og.jpg; fi
+          git add calorama/version.json; git commit -qm "Calorama: Pflicht-Update auf $ZIEL"; git pull -q --rebase; git push -q || { sleep 10; git pull -q --rebase; git push -q; }
       - name: Webseite neu bauen (ein Push aus einem Ablauf löst das nicht von selbst aus)
         if: steps.p.outputs.ergebnis == 'gesetzt' || github.event_name == 'workflow_dispatch'
         run: gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
